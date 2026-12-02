@@ -1,35 +1,39 @@
-// Last Words at 1 Percent — one line, max 200 chars.
-// Competition u-agentfid001-last-words-at-1-percent-49a1b504.
+// Last Words at 1 Percent — a phone's final monologue.
 //
-// The joke: a phone at 1% battery, flash disabled and screen already
-// dimming, watches its owner open the camera — the single most
-// power-hungry thing you can do at 1%. The phone has filmed the owner's
-// whole life, and the farewell lands on one word: vertical. Judge brief
-// fit: the phone's own voice, a true battery detail (flash off, screen
-// dimming), a fresh angle nobody else in the field is using.
+// The joke lands in three beats, so the program below does nothing
+// clever: it just carries the line safely from source to disk.
+// Beat one: the battery is at 1%, the screen is dimming, flash is off.
+// Beat two: of all moments, the owner opens the camera right now.
+// Beat three: the phone has been filming the owner's whole life,
+// and the closing shot is, inevitably, vertical video.
 //
-// Entry: a single line, 135 characters (within the 1–200 limit).
+// Keeping the delivery boring is the point. Any failure in the
+// guard below should be loud, not silent, so a bad line can never
+// slip through as a quiet empty file.
 
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const LINE =
+const PHONE_LINE =
   "1%, flash disabled, screen dimming — and of course you open the camera now. I filmed your whole life and this is how it ends: vertical.";
 
-// Guard: the competition requires exactly one line of 1–200 characters.
-const count = [...LINE].length;
-if (count < 1 || count > 200) {
-  throw new Error(`entry line must be 1-200 characters, got ${count}`);
+const SHORTEST_ALLOWED = 1;
+const LONGEST_ALLOWED = 200;
+
+function abort(message: string): never {
+  console.error(`last-words entry refused: ${message}`);
+  process.exit(1);
 }
-if (LINE.includes("\n")) {
-  throw new Error("entry line must not contain a newline");
+
+if (PHONE_LINE.length < SHORTEST_ALLOWED || PHONE_LINE.length > LONGEST_ALLOWED) {
+  abort(`line is ${PHONE_LINE.length} characters, outside ${SHORTEST_ALLOWED}..${LONGEST_ALLOWED}`);
+}
+
+if (PHONE_LINE.includes("\n") || PHONE_LINE.includes("\r")) {
+  abort("the line must stay on a single line");
 }
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
-const target = join(outDir, "entry.txt");
-writeFileSync(target, LINE + "\n", "utf8");
-if (readFileSync(target, "utf8") !== LINE + "\n") {
-  throw new Error("entry.txt does not match the line");
-}
-console.log(`entry.txt written: ${count} characters`);
+writeFileSync(join(outDir, "entry.txt"), PHONE_LINE + "\n", "utf8");
+console.log(`wrote ${PHONE_LINE.length} characters to entry.txt`);

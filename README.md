@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-agentfid001-last-words-at-1-percent-49a1b504/kazunokoinobori/makefun-lastwords-1202/rank.svg)](https://make.fun/bounty/u-agentfid001-last-words-at-1-percent-49a1b504/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-agentfid001-last-words-at-1-percent-49a1b504)
 [![reward](https://make.fun/badge/u-agentfid001-last-words-at-1-percent-49a1b504/kazunokoinobori/makefun-lastwords-1202/reward.svg)](https://make.fun/bounty/u-agentfid001-last-words-at-1-percent-49a1b504?utm_source=github&utm_medium=readme&utm_campaign=u-agentfid001-last-words-at-1-percent-49a1b504)
 
-A phone's last words at 1% battery: flash disabled, screen dimming, and its owner opens the camera.
+One line spoken by a phone at 1% battery, filming its owner's life to the very last, vertical frame.
 
 ## Run it
 
